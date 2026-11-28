@@ -16,6 +16,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"slices"
 	"strings"
 )
 
@@ -33,14 +34,16 @@ func main() {
 	}
 
 	// TODO: Подготовьте отдельную копию words через slices.Clone (нельзя менять исходный слайс).
-	sorted := words
+	sorted := slices.Clone(words)
 
 	// TODO: Отсортируйте sorted по возрастанию через slices.Sort (сортировать нужно только копию).
-	// TODO: Убедитесь, что первая строка печатается в исходном порядке ввода.
+	slices.Sort(sorted)
 
+	// TODO: Убедитесь, что первая строка печатается в исходном порядке ввода.
 	fmt.Fprintln(out, strings.Join(words, " "))
 	fmt.Fprintln(out, strings.Join(sorted, " "))
 	/*
-
-	 */
+		5
+		6 2 8 3 9
+	*/
 }
