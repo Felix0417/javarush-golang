@@ -14,18 +14,17 @@ func Run(ctx context.Context, in io.Reader, out io.Writer, store app.NoteStore) 
 	if _, err := fmt.Fscan(in, &title); err != nil {
 		// TODO: При любой ошибке печатайте "error: <ошибка>\n" и возвращайте ошибку.
 		fmt.Fprintf(out, "error: %v\n", err)
-		return nil
+		return fmt.Errorf("read title %w", err)
 	}
 
 	note, err := app.CreateNote(ctx, store, title)
 	if err != nil {
 		// TODO: При любой ошибке печатайте "error: <ошибка>\n" и возвращайте ошибку.
 		fmt.Fprintf(out, "error: %v\n", err)
-		return nil
+		return fmt.Errorf("create note %w", err)
 	}
 
 	// TODO: Выведите подтверждение в формате "created: #<id> <title>\n".
-	fmt.Fprintf(out, "created\n")
-	_ = note // оставляем переменную, чтобы её можно было использовать при доработке вывода
+	fmt.Fprintf(out, "created: #%d %s\n", note.ID, title)
 	return nil
 }
