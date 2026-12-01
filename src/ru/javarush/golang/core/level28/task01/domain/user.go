@@ -22,6 +22,9 @@ func NewUser(id int, name string, age int) (User, error) {
 
 	// TODO: Добавьте валидацию возраста и возвращайте доменную ошибку ErrNegativeAge.
 	// TODO: Проверьте, что при любой ошибке возвращается (User{}, error).
+	if age < 0 {
+		return User{}, ErrNegativeAge
+	}
 
 	return User{
 		ID:   id,
